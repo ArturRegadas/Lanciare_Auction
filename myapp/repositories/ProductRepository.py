@@ -201,6 +201,42 @@ def get_and_images_and_status_diffents_valids_randomly(
         images.principal_image == True
     ).distinct().limit(limit).all()
 
+@cached(timeout=120)
+def get_home_products(limit: int = 8) -> Tuple[List[Any], str]:
+    def query_by_status(status: str) -> List[Any]:
+        return db.session.query(
+            products.product_name,
+            products.product_room,
+            products.min_bid,
+            products.start_datetime,
+            products.duration,
+            images.image
+        ).join(
+            images,
+            images.product_id == products.product_id,
+            isouter=True
+        ).join(
+            product_statuses,
+            product_statuses.product_status_id == products.product_status,
+            isouter=True
+        ).filter(
+            product_statuses.product_status == status,
+            images.principal_image == True
+        ).order_by(
+            products.start_datetime.desc()
+        ).distinct().limit(limit).all()
+
+    active = query_by_status(OCCURRING)
+    if active:
+        return active, OCCURRING
+
+    finished = query_by_status(FINISHED)
+    if finished:
+        return finished, FINISHED
+
+    return [], OCCURRING
+
+
 def get_value_datetime_username_of_last_bids(product:products) -> Optional[bids]:
     return (
         db.session.query(

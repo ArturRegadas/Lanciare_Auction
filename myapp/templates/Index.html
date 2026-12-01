@@ -21,17 +21,27 @@
     <section class="hero-carousel">
       <div class="carousel-inner">
         <div class="carousel-item active"
-          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.85), rgba(12, 35, 64, 0.55)), url('{{ url_for('static', filename='images/banner-blue.svg') }}');">
+          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.88), rgba(12, 35, 64, 0.45)), url('https://images.unsplash.com/photo-1518893883800-45cd0954574b?auto=format&fit=crop&w=1600&q=80');">
           <div class="carousel-caption">
-            <h1>UNMISSABLE PRODUCTS</h1>
-            <p>Join in and find unique items. A simple, fast and secure platform.</p>
+            <h1>Bid live, win big</h1>
+            <p>Real-time auctions for unique items. Transparent, fast and secure from the first bid to delivery.</p>
+            <a href="/products" class="btn-secondary">EXPLORE AUCTIONS</a>
           </div>
         </div>
         <div class="carousel-item"
-          style="background-image: linear-gradient(to right, rgba(255, 140, 0, 0.85), rgba(255, 140, 0, 0.55)), url('{{ url_for('static', filename='images/banner-orange.svg') }}');">
+          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.88), rgba(255, 140, 0, 0.35)), url('https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=1600&q=80');">
           <div class="carousel-caption">
-            <h1>MEGA FLASH AUCTION</h1>
-            <p>Take advantage and place your best bids.</p>
+            <h1>Rare finds, fair prices</h1>
+            <p>Art, jewelry, vehicles and collectibles. Discover pieces you won't find anywhere else.</p>
+            <a href="/products" class="btn-secondary">BROWSE CATALOG</a>
+          </div>
+        </div>
+        <div class="carousel-item"
+          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.9), rgba(12, 35, 64, 0.5)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');">
+          <div class="carousel-caption">
+            <h1>Sell with confidence</h1>
+            <p>List your item in minutes and reach thousands of bidders ready to compete for it.</p>
+            <a href="/form/auction" class="btn-secondary">START SELLING</a>
           </div>
         </div>
       </div>
@@ -82,26 +92,49 @@
     </section>
 
     <section class="product-section container">
-      <h2>Featured Auctions</h2>
+      {% if products_status == 'Finalizado' %}
+      <h2>Recently Ended Auctions</h2>
+      <p class="section-subtitle">No live auctions right now. Here are the latest ones that just closed.</p>
+      {% else %}
+      <h2>Live Auctions</h2>
+      <p class="section-subtitle">Auctions happening right now. Jump in and place your bid.</p>
+      {% endif %}
+
+      {% if top_products %}
       <div class="product-grid">
         {% for product in top_products %}
         <div class="product-card">
-          <div class="product-image" style="background-image: url('{{ product.image }}');"></div>
+          {% if products_status == 'Finalizado' %}
+          <span class="badge ended">ENDED</span>
+          {% else %}
+          <span class="badge live"><i class="fas fa-circle"></i> LIVE</span>
+          {% endif %}
+          <div class="product-image"
+            style="background-image: url('{{ product.image if product.image else url_for('static', filename='images/no-image.svg') }}');">
+          </div>
           <h3>{{ product.product_name }}</h3>
           <p class="price">R$ {{ product.min_bid }}</p>
           <p class="recommended-timer" data-start="{{ product.start_datetime }}" data-duration="{{ product.duration }}"
-            data-dynamic-end-time="">
-            <span class="timer-text">Loading...</span>
+            data-dynamic-end-time="" data-ended="{{ 'true' if products_status == 'Finalizado' else 'false' }}">
+            <span class="timer-text">{% if products_status == 'Finalizado' %}Auction ended{% else %}Loading...{% endif %}</span>
           </p>
           <a href="/auction/{{ product.product_room }}">
-            <button class="btn-bid">PLACE BID</button>
+            <button class="btn-bid">{% if products_status == 'Finalizado' %}VIEW RESULT{% else %}PLACE BID{% endif %}</button>
           </a>
         </div>
         {% endfor %}
-        <div class="view-all">
-          <a href="/products" class="btn-text">VIEW ALL AUCTIONS <i class="fas fa-arrow-right"></i></a>
-        </div>
       </div>
+      <div class="view-all">
+        <a href="/products" class="btn-text">VIEW ALL AUCTIONS <i class="fas fa-arrow-right"></i></a>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-gavel"></i>
+        <h3>No auctions yet</h3>
+        <p>Be the first to list an item and get the bidding started.</p>
+        <a href="/form/auction" class="btn-secondary">CREATE AN AUCTION</a>
+      </div>
+      {% endif %}
     </section>
 
     <section class="how-it-works container">
@@ -115,12 +148,12 @@
         <div class="step-item">
           <div class="icon-circle"><i class="fas fa-gavel"></i></div>
           <h3>Place a Bid</h3>
-          <p>Join real-time auctions.</p>
+          <p>Join real-time auctions and outbid the competition.</p>
         </div>
         <div class="step-item">
           <div class="icon-circle"><i class="fas fa-shipping-fast"></i></div>
           <h3>Receive</h3>
-          <p>We deliver safely and quickly.</p>
+          <p>We deliver your winnings safely and quickly.</p>
         </div>
       </div>
     </section>
@@ -130,9 +163,9 @@
         <img src="https://res.cloudinary.com/dnet6nodm/image/upload/v1763516218/Users_photos/rei2hp8dmkzjrso2le3u.png"
           alt="Lanciare Icon" class="about-icon">
         <div class="about-content">
-          <h2>"WHERE EVERY BID TELLS A STORY."</h2>
-          <p>Lanciare was created to reinvent the concept of auctions: bringing together sophistication, transparency
-            and accessibility in a secure digital environment.</p>
+          <h2>"Where every bid tells a story."</h2>
+          <p>Lanciare reinvents the auction: sophistication, transparency and accessibility in one secure digital
+            marketplace. Join a community that turns bidding into an experience.</p>
           <a href="/products" class="btn-secondary">BROWSE PRODUCTS</a>
         </div>
       </div>

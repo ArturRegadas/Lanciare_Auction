@@ -52,6 +52,12 @@ function setupTimer(element, relatedButton) {
 
   const timerText = element.querySelector('.timer-text') || element;
 
+  if (element.dataset.ended === "true") {
+    timerText.textContent = "Auction ended";
+    timerText.style.color = "#dc3545";
+    return;
+  }
+
   function updateTimer() {
     const now = Date.now();
 
@@ -60,22 +66,22 @@ function setupTimer(element, relatedButton) {
     }
 
     if (now < startTime) {
-      timerText.textContent = `Começa em ${formatTime(startTime - now)}`;
+      timerText.textContent = `Starts in ${formatTime(startTime - now)}`;
       timerText.style.color = "#007bff";
       relatedButton.disabled = true;
-      relatedButton.textContent = "AGUARDANDO";
+      relatedButton.textContent = "WAITING";
 
     } else if (now >= startTime && now <= endTime) {
-      timerText.textContent = `Tempo restante: ${formatTime(endTime - now)}`;
+      timerText.textContent = `Time left: ${formatTime(endTime - now)}`;
       timerText.style.color = "#28a745";
       relatedButton.disabled = false;
-      relatedButton.textContent = "DAR LANCE";
+      relatedButton.textContent = "PLACE BID";
 
     } else {
-      timerText.textContent = "ENCERRADO";
+      timerText.textContent = "ENDED";
       timerText.style.color = "#dc3545";
       relatedButton.disabled = true;
-      relatedButton.textContent = "ENCERRADO";
+      relatedButton.textContent = "ENDED";
       clearInterval(interval);
     }
   }

@@ -671,3 +671,68 @@ ul {
     margin-bottom: 20px;
   }
 }
+
+.section-subtitle {
+  text-align: center;
+  color: var(--light-text);
+  font-size: 16px;
+  margin-top: -25px;
+  margin-bottom: 40px;
+}
+
+.product-card .badge.live {
+  background-color: #e11d48;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-card .badge.live i {
+  font-size: 7px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.product-card .badge.ended {
+  background-color: #64748b;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--medium-bg);
+  border-radius: 12px;
+}
+
+.empty-state i {
+  font-size: 48px;
+  color: var(--accent-orange);
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: var(--light-text);
+  margin-bottom: 25px;
+}
+
+.hero-carousel .carousel-caption .btn-secondary {
+  background-color: var(--accent-orange);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(255, 140, 0, 0.35);
+}
+
+.hero-carousel .carousel-caption .btn-secondary:hover {
+  background-color: #e67e00;
+  transform: translateY(-2px);
+}
