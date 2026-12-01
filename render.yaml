@@ -1,9 +1,11 @@
 services:
   - type: web
     name: lanciare-auction
-    runtime: docker
-    dockerfilePath: ./dockerfile
+    runtime: python
+    pythonVersion: "3.12.8"
     plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT app:app
     healthCheckPath: /
     envVars:
       - key: SECRET_KEY

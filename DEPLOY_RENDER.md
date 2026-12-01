@@ -3,29 +3,42 @@
 The app is a Flask + Flask-SocketIO server. It runs under gunicorn with the
 eventlet worker and binds to the port Render provides via `$PORT`.
 
-## Option A — Docker (recommended, uses `dockerfile` + `render.yaml`)
+> **Python version matters.** This app uses `eventlet`, which does not work on
+> Python 3.13/3.14. The repo pins Python 3.12 via `.python-version` and
+> `runtime.txt`. Do not remove those files.
+
+## Option A — Native Python Blueprint (recommended, uses `render.yaml`)
 
 1. Push this repo to GitHub.
-2. In Render, create a new **Blueprint** and point it at the repo. Render reads
-   `render.yaml` and creates a Docker web service.
-3. Fill in every env var marked `sync: false` (see the list below).
-4. Deploy. The start command inside the container is:
+2. In Render, create a new **Blueprint** and point it at the repo. It reads
+   `render.yaml`, which sets Python 3.12.8, the build command, and this start
+   command:
 
    ```
    gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT app:app
    ```
 
-## Option B — Native Python (uses `Procfile`)
+3. Fill in every env var marked `sync: false` (see the list below).
+4. Deploy.
 
-1. Create a new **Web Service**, environment = Python 3.
+## Option B — Manual Web Service
+
+1. Create a new **Web Service**, language = Python.
 2. Build command: `pip install -r requirements.txt`
-3. Start command (from `Procfile`):
+3. **Start command** (this is critical — the Render default `gunicorn app:app`
+   does NOT bind `$PORT` and uses the wrong worker, so the deploy fails with
+   "No open ports detected"):
 
    ```
    gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT app:app
    ```
 
 4. Set the env vars below.
+
+## Option C — Docker (uses `dockerfile`)
+
+Create a Docker web service. The container's `CMD` already runs the eventlet
+gunicorn command bound to `$PORT`.
 
 ## Required environment variables
 
