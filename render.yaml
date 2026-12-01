@@ -13,7 +13,7 @@ services:
       - key: FERNET_KEY
         sync: false
       - key: SOCKETIO_ASYNC_MODE
-        value: eventlet
+        value: threading
       - key: DEBUG
         value: "False"
       - key: SQLALCHEMY_DATABASE_URI

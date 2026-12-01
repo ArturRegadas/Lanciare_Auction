@@ -1,7 +1,3 @@
-import eventlet
-
-eventlet.monkey_patch()
-
 from myapp import create_app
 
 app, socketIo = create_app()

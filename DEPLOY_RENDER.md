@@ -3,14 +3,17 @@
 The app is a Flask + Flask-SocketIO server. It runs under gunicorn with the
 eventlet worker and binds to the port Render provides via `$PORT`.
 
-> **Python version matters.** This app uses `eventlet`, which does not work on
-> Python 3.13/3.14. The repo pins Python 3.12 via `.python-version` and
-> `runtime.txt`. Do not remove those files.
+> **Port and worker are handled automatically.** `gunicorn.conf.py` sets a
+> threaded worker (`gthread`) and binds to `$PORT`. gunicorn loads that file even
+> when the start command is just `gunicorn app:app`, so the Render default works
+> too. **Do NOT set a `PORT` environment variable** — let Render inject its own.
 
-> **Port and worker are handled automatically.** `gunicorn.conf.py` sets the
-> eventlet worker and binds to `$PORT`. gunicorn loads that file even when the
-> start command is just `gunicorn app:app`, so the Render default works too.
-> **Do NOT set a `PORT` environment variable** — let Render inject its own.
+> **Real-time transport.** Socket.IO runs in `threading` async mode, which uses
+> HTTP long-polling (works everywhere, no monkey-patching). This avoids the
+> eventlet/gunicorn lock issues. If you later want native WebSockets, switch to a
+> gevent-websocket worker and set `SOCKETIO_ASYNC_MODE=gevent`.
+
+> Python is pinned to 3.12 via `.python-version` and `runtime.txt`. Keep those.
 
 ## Option A — Native Python Blueprint (recommended, uses `render.yaml`)
 
