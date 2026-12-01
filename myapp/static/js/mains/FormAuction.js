@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let featuresMap = {};
   try {
     const res = await fetch("/get/relationship/categories");
-    if (!res.ok) throw new Error("Erro ao buscar categorias");
+    if (!res.ok) throw new Error("Error fetching categories");
     featuresMap = await res.json();
 
     Object.keys(featuresMap).forEach(category => {
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const selectedFiles = Array.from(e.target.files);
 
     if (photosFiles.length + selectedFiles.length > 5) {
-      alert("Você pode adicionar no máximo 5 fotos.");
+      alert("You can add at most 5 photos.");
       fileUpload.value = '';
       return;
     }
@@ -123,11 +123,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!response.ok) {
         const err = await response.text();
-        throw new Error(err || "Erro no servidor");
+        throw new Error(err || "Server error");
       }
 
       const result = await response.json();
-      alert('Item submetido com sucesso!');
+      alert('Item submitted successfully!');
 
       form.reset();
       dynamicContainer.innerHTML = '';
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (err) {
       console.error(err);
-      alert('Erro ao submeter o item.');
+      alert('Error submitting the item.');
     }
   });
 

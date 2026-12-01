@@ -72,7 +72,7 @@ searchInput.addEventListener("input", function () {
     );
 
     if (filtered.length === 0) {
-        listContainer.innerHTML = "<div class='autocomplete-item'>Sem resultados</div>";
+        listContainer.innerHTML = "<div class='autocomplete-item'>No results</div>";
         return;
     }
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanciare - Cadastrar Novo Item</title>
+    <title>Lanciare - List New Item</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -25,17 +25,17 @@
 
     <main class="form-page-main">
         <div class="container">
-            <h1 class="page-title">Cadastrar Novo Item para Leilão</h1>
+            <h1 class="page-title">List New Item for Auction</h1>
 
             <form class="item-submission-form">
 
                 <div class="form-section photo-upload">
-                    <h2>1. Fotos do Item</h2>
+                    <h2>1. Item Photos</h2>
                     <div class="photo-area">
                         <label for="file-upload" class="upload-placeholder">
                             <i class="fas fa-cloud-upload-alt"></i>
-                            <p>Clique para adicionar fotos (Máx. 5)<span class="required">*</span></p>
-                            <small>Suporta JPG, PNG</small>
+                            <p>Click to add photos (Max. 5)<span class="required">*</span></p>
+                            <small>Supports JPG, PNG</small>
                         </label>
                         <input name="photos" type="file" id="file-upload" accept="image/*" multiple
                             style="display: none;">
@@ -45,25 +45,25 @@
 
 
                 <div class="form-section product-details">
-                    <h2>2. Detalhes do Leilão</h2>
+                    <h2>2. Auction Details</h2>
 
                     <div class="input-group">
-                        <label for="item-name">Nome do Item <span class="required">*</span></label>
-                        <input type="text" id="item-name" name="product_name" placeholder="Ex: Relógio Rolex Submariner"
+                        <label for="item-name">Item Name <span class="required">*</span></label>
+                        <input type="text" id="item-name" name="product_name" placeholder="E.g. Rolex Submariner Watch"
                             required>
                     </div>
 
                     <div class="input-group">
-                        <label for="description">Descrição</label>
+                        <label for="description">Description</label>
                         <textarea id="description" name="description" rows="5"
-                            placeholder="Detalhes do item"></textarea>
+                            placeholder="Item details"></textarea>
                     </div>
 
                     <div class="input-group row-split">
                         <div class="half-width">
-                            <label for="category">Categoria <span class="required">*</span></label>
+                            <label for="category">Category <span class="required">*</span></label>
                             <select id="category" name="category" required>
-                                <option value="">Selecione uma categoria</option>
+                                <option value="">Select a category</option>
                                 {% for cat in features_map %}
                                 <option value="{{ cat }}">{{ cat }}</option>
                                 {% endfor %}
@@ -74,103 +74,103 @@
                         </div>
 
                         <div class="half-width">
-                            <label for="min-bid">Valor Mínimo (Reserva) <span class="required">*</span></label>
-                            <input type="number" id="min-bid" name="min_bid" placeholder="0,00" step="0.01" required>
+                            <label for="min-bid">Minimum Value (Reserve) <span class="required">*</span></label>
+                            <input type="number" id="min-bid" name="min_bid" placeholder="0.00" step="0.01" required>
                         </div>
                     </div>
 
                     <div class="input-group row-split">
                         <div class="half-width">
-                            <label for="start-date">Data e Hora de Início <span class="required">*</span></label>
+                            <label for="start-date">Start Date and Time <span class="required">*</span></label>
                             <input type="datetime-local" id="start-date" name="start_datetime" required
                                 min="0000-01-01T00:00" max="9999-12-31T23:59">
                         </div>
                         <div class="half-width">
-                            <label for="duration">Duração do Leilão (em minutos) <span class="required">*</span></label>
-                            <input name="duration" type="number" id="duration" placeholder="Ex: 48" min="1" required>
+                            <label for="duration">Auction Duration (in minutes) <span class="required">*</span></label>
+                            <input name="duration" type="number" id="duration" placeholder="E.g. 48" min="1" required>
                         </div>
                     </div>
 
                     <div id="category-features" style="margin-top:20px;"></div>
 
                     <div class="form-section">
-                        <h2>Endereço do Item (opcional)</h2>
+                        <h2>Item Address (optional)</h2>
 
                         <div class="input-group">
-                            <label for="street_name">Nome da Rua</label>
-                            <input type="text" id="street_name" name="street_name" placeholder="Rua">
+                            <label for="street_name">Street Name</label>
+                            <input type="text" id="street_name" name="street_name" placeholder="Street">
                         </div>
 
                         <div class="input-group">
-                            <label for="street_number">Número</label>
-                            <input type="text" id="street_number" name="street_number" placeholder="Número">
+                            <label for="street_number">Number</label>
+                            <input type="text" id="street_number" name="street_number" placeholder="Number">
                         </div>
 
                         <div class="input-group">
-                            <label for="apt">Apartamento / Bloco</label>
-                            <input type="text" id="apt" name="apt" placeholder="Apartamento / Bloco">
+                            <label for="apt">Apartment / Block</label>
+                            <input type="text" id="apt" name="apt" placeholder="Apartment / Block">
                         </div>
 
                         <div class="input-group">
-                            <label for="zip_code">CEP</label>
-                            <input type="text" id="zip_code" name="zip_code" placeholder="CEP">
+                            <label for="zip_code">ZIP Code</label>
+                            <input type="text" id="zip_code" name="zip_code" placeholder="ZIP Code">
                         </div>
 
                         <div class="input-group">
-                            <label for="district">Bairro</label>
-                            <input type="text" id="district" name="district" placeholder="Bairro">
+                            <label for="district">District</label>
+                            <input type="text" id="district" name="district" placeholder="District">
                         </div>
 
                         <div class="input-group">
-                            <label for="city">Cidade</label>
-                            <input type="text" id="city" name="city" placeholder="Cidade">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="City">
                         </div>
 
                         <div class="input-group">
-                            <label for="state">Estado</label>
-                            <input type="text" id="state" name="state" placeholder="Estado">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" placeholder="State">
                         </div>
                     </div>
 
                     <div class="form-section">
-                        <h2>3. Dados do Processo Judicial (Opcional)</h2>
+                        <h2>3. Court Case Data (Optional)</h2>
                         <div class="input-group">
-                            <label for="process_number">Número do Processo</label>
+                            <label for="process_number">Case Number</label>
                             <input type="text" id="process_number" name="process_number"
-                                placeholder="Número do processo">
+                                placeholder="Case number">
                         </div>
                         <div class="input-group">
-                            <label for="court">Tribunal</label>
-                            <input type="text" id="court" name="court" placeholder="Tribunal responsável">
+                            <label for="court">Court</label>
+                            <input type="text" id="court" name="court" placeholder="Responsible court">
                         </div>
                         <div class="input-group">
-                            <label for="case_type">Tipo do Caso</label>
-                            <input type="text" id="case_type" name="case_type" placeholder="Ex: Cível, Criminal">
+                            <label for="case_type">Case Type</label>
+                            <input type="text" id="case_type" name="case_type" placeholder="E.g. Civil, Criminal">
                         </div>
                         <div class="input-group">
-                            <label for="plaintiff">Autor</label>
-                            <input type="text" id="plaintiff" name="plaintiff" placeholder="Nome do autor">
+                            <label for="plaintiff">Plaintiff</label>
+                            <input type="text" id="plaintiff" name="plaintiff" placeholder="Plaintiff name">
                         </div>
                         <div class="input-group">
-                            <label for="defendant">Réu</label>
-                            <input type="text" id="defendant" name="defendant" placeholder="Nome do réu">
+                            <label for="defendant">Defendant</label>
+                            <input type="text" id="defendant" name="defendant" placeholder="Defendant name">
                         </div>
                         <div class="input-group">
-                            <label for="judge_name">Juiz</label>
-                            <input type="text" id="judge_name" name="judge_name" placeholder="Nome do juiz">
+                            <label for="judge_name">Judge</label>
+                            <input type="text" id="judge_name" name="judge_name" placeholder="Judge name">
                         </div>
                         <div class="input-group">
-                            <label for="extra_notes">Notas Extras</label>
+                            <label for="extra_notes">Extra Notes</label>
                             <textarea id="extra_notes" name="extra_notes" rows="3"
-                                placeholder="Informações adicionais"></textarea>
+                                placeholder="Additional information"></textarea>
                         </div>
                     </div>
 
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn-primary submit-btn">Submeter para Avaliação</button>
-                    <a href="index.html" class="btn-secondary cancel-btn">Cancelar</a>
+                    <button type="submit" class="btn-primary submit-btn">Submit for Review</button>
+                    <a href="index.html" class="btn-secondary cancel-btn">Cancel</a>
                 </div>
 
             </form>

@@ -50,16 +50,16 @@ def payment_message() -> None:
 def auth_message(email:str, content:str) -> None:
     send_email(
         recipient_email =   email,
-        subject =           "AUTENTICAÇÃO - LANCIARE",
-        content =           "Esse é seu link de autenticação " + content
+        subject =           "AUTHENTICATION - LANCIARE",
+        content =           "This is your authentication link " + content
     )
 
 @make_async
 def welcome_message(email: str, content: str, url:str = None) -> None:
     send_email(
         recipient_email = email,
-        subject = "SEJA BEM VINDO - LANCIARE",
-        content = f"Seja bem vindo a Lanciare {content}" + f", te encaminhamos um link em que você pode criar uma senha, caso perca o link, você pode a qualquer momento configurá-lo novamente em Esqueci minha senha\nLink: {url}" if url else ""
+        subject = "WELCOME - LANCIARE",
+        content = f"Welcome to Lanciare {content}" + f". We've sent you a link where you can create a password. If you lose the link, you can set it up again at any time via Forgot my password.\nLink: {url}" if url else ""
     )# sorry, but with async just it is possible
 
 

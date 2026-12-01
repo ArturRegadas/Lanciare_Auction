@@ -49,27 +49,27 @@ document.addEventListener('DOMContentLoaded', () => {
             const now = new Date().getTime();
 
             if (now < startTime) {
-                timerElement.textContent = `Começa em ${formatTime(startTime - now)}`;
+                timerElement.textContent = `Starts in ${formatTime(startTime - now)}`;
                 timerElement.style.color = "#007bff";
                 if (buttonElement) {
                     buttonElement.disabled = true;
-                    buttonElement.textContent = "AGUARDANDO";
+                    buttonElement.textContent = "WAITING";
                 }
             }
             else if (now <= endTime) {
-                timerElement.textContent = `Tempo restante: ${formatTime(endTime - now)}`;
+                timerElement.textContent = `Time left: ${formatTime(endTime - now)}`;
                 timerElement.style.color = "#28a745";
                 if (buttonElement) {
                     buttonElement.disabled = false;
-                    buttonElement.textContent = "DAR LANCE";
+                    buttonElement.textContent = "PLACE BID";
                 }
             }
             else {
-                timerElement.textContent = "ENCERRADO";
+                timerElement.textContent = "ENDED";
                 timerElement.style.color = "#dc3545";
                 if (buttonElement) {
                     buttonElement.disabled = false;
-                    buttonElement.textContent = "ENCERRADO";
+                    buttonElement.textContent = "ENDED";
                 }
 
 
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPages = data.total_pages;
                 renderPagination(currentPage, totalPages);
                 document.querySelector('.sort-and-count p').textContent =
-                    `Mostrando página ${currentPage} de ${totalPages}`;
+                    `Showing page ${currentPage} of ${totalPages}`;
                 hideLoading();
             })
             .catch(err => {
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const min = inputsPrice[0].value.trim();
         const max = inputsPrice[1].value.trim();
         if (!min || !max) {
-            alert('Por favor, preencha ambos os valores.');
+            alert('Please fill in both values.');
             return;
         }
 
@@ -223,10 +223,10 @@ document.addEventListener('DOMContentLoaded', () => {
     sortSelect.addEventListener('change', () => {
         const val = sortSelect.value;
         switch (val) {
-            case "Mais Recentes": filters.sort = "recent_desc"; break;
-            case "Menos Recentes": filters.sort = "recent_asc"; break;
-            case "Menor Preço": filters.sort = "price_asc"; break;
-            case "Maior Preço": filters.sort = "price_desc"; break;
+            case "Newest": filters.sort = "recent_desc"; break;
+            case "Oldest": filters.sort = "recent_asc"; break;
+            case "Lowest Price": filters.sort = "price_asc"; break;
+            case "Highest Price": filters.sort = "price_desc"; break;
             default: filters.sort = null; break;
         }
         loadProducts(1);

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const fileInput = document.getElementById("photoInput");
     if (!fileInput.files.length) {
-      msg.textContent = "Selecione primeiro uma imagem.";
+      msg.textContent = "Select an image first.";
       return;
     }
 
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         msg.textContent = ` ${data.error}`;
       }
     } catch (err) {
-      msg.textContent = "Erro no request.";
+      msg.textContent = "Request error.";
       console.error(err);
     }
   });

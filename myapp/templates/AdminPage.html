@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -136,13 +136,13 @@
             if (cmd === 'clear') { term.innerHTML = ''; return; }
 
             if (cmd === 'help') {
-                output.innerHTML = `Comandos disponíveis:
-  clear ..................................... limpa a tela
-  psql ...................................... entra no modo SQL
-  entry ..................................... entra em -r rota
-  help ...................................... mostra esta ajuda
-  /forceLogoutUser/username ............... desloga qualquer usuario não admin pelo username (entry)
-  /forceLogoutAll ........................... desloga todos os usuarios não admin (entry)`;
+                output.innerHTML = `Available commands:
+  clear ..................................... clears the screen
+  psql ...................................... enters SQL mode
+  entry ..................................... enters -r route
+  help ...................................... shows this help
+  /forceLogoutUser/username ............... logs out any non-admin user by username (entry)
+  /forceLogoutAll ........................... logs out all non-admin users (entry)`;
 
                 term.scrollTop = term.scrollHeight;
                 return;
@@ -165,7 +165,7 @@
                 mode = 'psql';
                 const msg = document.createElement('div');
                 msg.className = 'ok';
-                msg.textContent = 'Entrando no modo psql (digite \\q para sair, \\? para ajuda)';
+                msg.textContent = 'Entering psql mode (type \\q to exit, \\? for help)';
                 term.appendChild(msg);
                 term.scrollTop = term.scrollHeight;
                 return;
@@ -174,13 +174,13 @@
             if (cmd.startsWith('entry')) {
                 const match = cmd.match(/-r\s+(\S+)/);
                 if (!match) {
-                    output.innerHTML = "<span class='err'>Uso: entry -r &lt;rota&gt;</span>";
+                    output.innerHTML = "<span class='err'>Usage: entry -r &lt;route&gt;</span>";
                     term.scrollTop = term.scrollHeight;
                     return;
                 }
 
                 const route = match[1];
-                output.innerHTML = `<span class='ok'>→ Chamando rota ${route}...</span>`;
+                output.innerHTML = `<span class='ok'>→ Calling route ${route}...</span>`;
                 term.scrollTop = term.scrollHeight;
 
                 try {
@@ -194,14 +194,14 @@
                         output.innerHTML = `<pre class='table'>${text}</pre>`;
                     }
                 } catch (e) {
-                    output.innerHTML = `<span class='err'>Erro ao acessar ${route}: ${e.message}</span>`;
+                    output.innerHTML = `<span class='err'>Error accessing ${route}: ${e.message}</span>`;
                 }
                 term.scrollTop = term.scrollHeight;
                 return;
             }
 
 
-            output.textContent = `bash: ${cmd}: comando não encontrado`;
+            output.textContent = `bash: ${cmd}: command not found`;
             term.scrollTop = term.scrollHeight;
         }
 
@@ -213,10 +213,10 @@
             if (cmd === '\\q') { mode = 'bash'; output.textContent = ''; return; }
 
             if (cmd === '\\?') {
-                output.innerHTML = `Comandos psql:
-  \\q ............ sair do modo SQL
-  \\? ............ mostrar ajuda
-  (ou digite SQL normalmente; finalize com ;)`;
+                output.innerHTML = `psql commands:
+  \\q ............ exit SQL mode
+  \\? ............ show help
+  (or type SQL normally; end with ;)`;
                 return;
             }
 
@@ -254,7 +254,7 @@
                 sqlBuffer = '';
                 if (!res.ok) output.innerHTML = `<span class='err'>${data.error}</span>`;
                 else if (data.type === 'select') output.innerHTML = formatTable(data.rows, data.cols);
-                else if (data.type === 'modify') output.innerHTML = `<span class='ok'>${data.rowcount} linha(s) afetadas.</span>`;
+                else if (data.type === 'modify') output.innerHTML = `<span class='ok'>${data.rowcount} row(s) affected.</span>`;
                 else output.textContent = JSON.stringify(data);
             } catch (e) {
                 output.innerHTML = `<span class='err'>${e.message}</span>`;
@@ -276,7 +276,7 @@
 
 
         const banner = document.createElement('div');
-        banner.innerHTML = "<span class='ok'>Bem-vindo ao Bash Web — Digite <b>help</b> para ajuda</span>";
+        banner.innerHTML = "<span class='ok'>Welcome to Web Bash — Type <b>help</b> for help</span>";
         term.appendChild(banner);
         newPrompt();
     </script>

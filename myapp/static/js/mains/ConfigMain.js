@@ -95,10 +95,10 @@ document.addEventListener("DOMContentLoaded", function () {
             newAddressForm.reset();
             loadAddresses();
           } else {
-            alert(data.error || "Erro ao adicionar endereço.");
+            alert(data.error || "Error adding address.");
           }
         })
-        .catch(() => alert("Erro inesperado ao enviar o endereço."));
+        .catch(() => alert("Unexpected error sending the address."));
     });
   }
 
@@ -109,11 +109,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const container = document.getElementById("addresses_container");
 
         let html = `
-          <h3>Meus Endereços</h3>
+          <h3>My Addresses</h3>
         `;
 
         if (!addresses.length) {
-          html += `<p>Você ainda não possui endereços cadastrados.</p>`;
+          html += `<p>You don't have any saved addresses yet.</p>`;
         } else {
           addresses.forEach((addr) => {
             html += `
@@ -126,16 +126,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ${
           addr.principal_address
-            ? `<span class="badge">Principal</span>`
+            ? `<span class="badge">Primary</span>`
             : ""
         }
     </div>
 
     <p class="address-info">${addr.district} - ${addr.city}/${addr.state}</p>
-    <p class="address-info">CEP: ${addr.zip_code}</p>
+    <p class="address-info">ZIP: ${addr.zip_code}</p>
 
     <form class="remove-address-form" data-id="${addr.address_id}">
-        <button type="submit" class="btn-danger">Remover</button>
+        <button type="submit" class="btn-danger">Remove</button>
     </form>
 </div>
             `;
@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
             loadAddresses();
           }
         })
-        .catch(() => alert("Erro ao remover endereço."));
+        .catch(() => alert("Error removing address."));
     }
   });
 });

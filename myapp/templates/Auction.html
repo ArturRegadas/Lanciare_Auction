@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanciare - Detalhes do Leilão</title>
+    <title>Lanciare - Auction Details</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght[400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -19,14 +19,14 @@
 
 <div id="confirm-remove-bid" class="confirm-modal">
     <div class="confirm-box">
-        <h3>Remover Lance</h3>
-        <p>Você tem certeza que deseja remover seu(s) lance(s)?<br>
-            <strong>Atenção:</strong> se remover, você não poderá mais dar novos lances neste produto.
+        <h3>Remove Bid</h3>
+        <p>Are you sure you want to remove your bid(s)?<br>
+            <strong>Warning:</strong> if you remove it, you won't be able to place new bids on this product.
         </p>
 
         <div class="confirm-actions">
-            <button id="confirm-yes" class="confirm-btn yes">Sim, remover</button>
-            <button id="confirm-no" class="confirm-btn no">Cancelar</button>
+            <button id="confirm-yes" class="confirm-btn yes">Yes, remove</button>
+            <button id="confirm-no" class="confirm-btn no">Cancel</button>
         </div>
     </div>
 </div>
@@ -60,15 +60,15 @@
                 </div>
 
                 <div class="info-section">
-                    <p class="item-category"><a href="/categories">Categorias</a> / <a href="#">{{ product_category
+                    <p class="item-category"><a href="/categories">Categories</a> / <a href="#">{{ product_category
                             }}</a></p>
                     <h1 id="item-title">{{ product.product_name }}</h1>
 
                     <div class="current-bid-box">
-                        <p id="p3" class="item-category">Lance Atual:
+                        <p id="p3" class="item-category">Current Bid:
                             (
                             {% if not last_bid %}
-                            <a id="winner-user" href="#" style="text-decoration: none;">nenhum lance</a>
+                            <a id="winner-user" href="#" style="text-decoration: none;">no bids</a>
                             {% else %}
                             <a id="winner-user" target="_blank" href="/profile/{{ last_bid.username }}">{{
                                 last_bid.username }}</a>
@@ -90,21 +90,21 @@
 
                     <div class="bid-controls">
                         <div class="bid-input-group">
-                            <label id="p2" for="bid-amount">Seu Lance (Mínimo R$ {{ product.min_bid + 1 }})</label>
+                            <label id="p2" for="bid-amount">Your Bid (Minimum R$ {{ product.min_bid + 1 }})</label>
                             <input type="number" id="bid-amount" placeholder="R$ {{ product.min_bid + 1 }}"
                                 step="50.00">
-                            <button class="btn-bid submit-bid-btn"><i class="fas fa-gavel"></i> DAR LANCE</button>
+                            <button class="btn-bid submit-bid-btn"><i class="fas fa-gavel"></i> PLACE BID</button>
                         </div>
                         {% if user %}
-                        <p class="bid-policy">Você possui R$ {{ user.wallet }} em sua conta</p>
+                        <p class="bid-policy">You have R$ {{ user.wallet }} in your account</p>
                         {% else %}
-                        <p class="bid-policy">Você precisa estar logado para fazer um lance.</p>
+                        <p class="bid-policy">You need to be logged in to place a bid.</p>
                         {% endif%}
                     </div>
 
                     <div class="seller-info">
-                        <p>Vendido por: <a href="/profile/{{ product_username }}" style="text-decoration: underline;">{{ product_user }}</a></p>
-                        <p>ID do Item: #{{ product.product_id }}</p>
+                        <p>Sold by: <a href="/profile/{{ product_username }}" style="text-decoration: underline;">{{ product_user }}</a></p>
+                        <p>Item ID: #{{ product.product_id }}</p>
                     </div>
                 </div>
             </section>
@@ -112,17 +112,17 @@
             <section class="details-and-history">
 
                 <div class="item-description-panel">
-                    <h2>Detalhes do Item</h2>
+                    <h2>Item Details</h2>
                     <div class="description-content">
-                        <h3>Descrição Completa</h3>
+                        <h3>Full Description</h3>
                         <p id="item-description">{{ product.description }}</p>
 
                         {% set location_attrs = [
-                        ('Estado', product.state),
-                        ('Cidade', product.city),
-                        ('Bairro', product.district),
-                        ('Rua', product.street_name),
-                        ('Número', product.street_number)
+                        ('State', product.state),
+                        ('City', product.city),
+                        ('District', product.district),
+                        ('Street', product.street_name),
+                        ('Number', product.street_number)
                         ] %}
 
                         {% set non_null_attrs = [] %}
@@ -135,17 +135,7 @@
                         {% endfor %}
 
                         {% if non_null_attrs %}
-                        <h3>Localização</h3>
-                        <ul>
-                            {% for label, value in non_null_attrs %}
-                            <li>{{ label }}: {{ value }}</li>
-                            {% endfor %}
-                        </ul>
-                        {% endif %}
-
-
-                        {% if non_null_attrs %}
-                        <h3>Localização</h3>
+                        <h3>Location</h3>
                         <ul>
                             {% for label, value in non_null_attrs %}
                             <li>{{ label }}: {{ value }}</li>
@@ -155,18 +145,18 @@
 
 
                         {% set process_attrs = [
-                        ('Número do Processo', product_legal.process_number),
-                        ('Tribunal', product_legal.court),
-                        ('Autor', product_legal.plaintiff),
-                        ('Réu', product_legal.defendant),
-                        ('Juiz', product_legal.judge_name),
-                        ('Observações', product_legal.extra_notes)
+                        ('Case Number', product_legal.process_number),
+                        ('Court', product_legal.court),
+                        ('Plaintiff', product_legal.plaintiff),
+                        ('Defendant', product_legal.defendant),
+                        ('Judge', product_legal.judge_name),
+                        ('Notes', product_legal.extra_notes)
                         ] %}
 
                         {% set non_null_process = process_attrs | selectattr(1) | list %}
 
                         {% if non_null_process %}
-                        <h3>Processo</h3>
+                        <h3>Case</h3>
                         <ul>
                             {% for label, value in non_null_process %}
                             <li>{{ label }}: {{ value }}</li>
@@ -185,7 +175,7 @@
                         {% set non_null_process = technical_features_content | selectattr(1) | list %}
 
                         {% if non_null_process %}
-                        <h3>Especificações Técnicas</h3>
+                        <h3>Technical Specifications</h3>
                         <ul>
                             {% for label, value in non_null_process %}
                             <li>{{ label }}: {{ value }}</li>
@@ -197,10 +187,10 @@
                 </div>
 
                 <div class="bids-history-panel">
-                    <h2>Histórico de Lances</h2>
+                    <h2>Bid History</h2>
                     <div id="p5">
                         {% if not last_bid %}
-                        <p id="p5" class="no-bids">Seja o primeiro a dar um lance!</p>
+                        <p id="p5" class="no-bids">Be the first to place a bid!</p>
                         {% endif %}
                     </div>
                     <ul id="p4" class="bid-history-list">
@@ -220,7 +210,7 @@
 
             {% if products %}
             <section class="recommendations-section">
-                <h2>Você Também Pode Gostar</h2>
+                <h2>You May Also Like</h2>
                 <div class="product-grid recommended-grid">
                     {% for current_product in products %}
                     <div class="product-card">
@@ -237,13 +227,13 @@
                             data-duration="{{ current_product.duration }}">
 
                             <span class="timer-text">
-                                <i class="far fa-clock"></i> Carregando...
+                                <i class="far fa-clock"></i> Loading...
                             </span>
                         </p>
             
 
                         <a href="/auction/{{ current_product.product_room }}">
-                            <button class="btn-bid">DAR LANCE</button>
+                            <button class="btn-bid">PLACE BID</button>
                         </a>
                     </div>
 

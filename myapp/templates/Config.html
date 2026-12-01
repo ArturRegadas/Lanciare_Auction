@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lanciare - Perfil e Configurações</title>
+  <title>Lanciare - Profile and Settings</title>
   <link rel="shortcut icon"
     href="https://res.cloudinary.com/dnet6nodm/image/upload/v1761875332/Users_photos/frijvnfjk7rlwtwxktd5.png"
     type="image/x-icon">
@@ -31,27 +31,27 @@
 
           <form id="avatar-upload-form" action="/changePhoto" method="post" enctype="multipart/form-data">
             <div id="avatar-dropzone" class="dropzone">
-              <p>Arraste uma imagem ou clique aqui</p>
+              <p>Drag an image or click here</p>
               <input type="file" id="avatar-file" name="photo" accept="image/*" hidden>
             </div>
-            <button type="submit" class="btn-primary" style="margin-top:10px;">Mudar Imagem</button>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">Change Image</button>
           </form>
         </div>
 
         <nav class="settings-nav">
           <ul>
-            <li class="nav-item active" data-section="profile"><a href="#"><i class="fas fa-user-cog"></i> Perfil e
-                Dados</a></li>
-            <li class="nav-item" data-section="contact"><a href="#"><i class="fas fa-phone"></i> Contato</a></li>
+            <li class="nav-item active" data-section="profile"><a href="#"><i class="fas fa-user-cog"></i> Profile and
+                Data</a></li>
+            <li class="nav-item" data-section="contact"><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
             <li class="nav-item" data-section="addresses"><a href="#"><i class="fas fa-map-marker-alt"></i>
-                Endereços</a></li>
+                Addresses</a></li>
 
-            <li class="nav-item" data-section="security"><a href="#"><i class="fas fa-lock"></i> Segurança</a></li>
+            <li class="nav-item" data-section="security"><a href="#"><i class="fas fa-lock"></i> Security</a></li>
             <li class="nav-item separator">
               <hr>
             </li>
-            <li class="nav-item"><a href="{{url_for('logout.logout')}}"><i class="fas fa-sign-out-alt"></i> Sair da
-                Conta</a></li>
+            <li class="nav-item"><a href="{{url_for('logout.logout')}}"><i class="fas fa-sign-out-alt"></i> Log
+                Out</a></li>
           </ul>
         </nav>
       </aside>
@@ -59,30 +59,30 @@
       <section class="settings-content-area">
 
         <div id="profile" class="settings-section active-section">
-          <h2>Configurações de Perfil</h2>
-          <p class="section-description">Gerencie suas informações públicas e de contato.</p>
+          <h2>Profile Settings</h2>
+          <p class="section-description">Manage your public and contact information.</p>
           <div class="settings-form-card">
             <form id="profile-form" action="/changeConfig" method="post" class="profile-form">
               {%if user_type=="physical_person"%}
               <div class="input-group">
-                <label for="name">Nome Completo</label>
+                <label for="name">Full Name</label>
                 <input type="text" id="name" value="{{name}}" name="name">
               </div>
               {%else%}
               {%if user_type=="legal_person"%}
               <div class="input-group">
-                <label for="trade_name">Nome Fantasia</label>
+                <label for="trade_name">Trade Name</label>
                 <input type="text" id="trade_name" value="{{trade_name}}" name="trade_name">
               </div>
               <div class="input-group">
-                <label for="legal_business_name">Razão Social</label>
+                <label for="legal_business_name">Legal Business Name</label>
                 <input type="text" id="legal_business_name" value="{{legal_business_name}}" name="legal_business_name">
               </div>
               {%endif%}
               {%endif%}
 
               <div class="input-group">
-                <label for="username">Nome de Usuário</label>
+                <label for="username">Username</label>
                 <input type="text" id="username" value="{{username}}" name="username">
               </div>
 
@@ -101,34 +101,34 @@
               {%if user_type=="physical_person"%}
               {%if rg%}
               <div class="input-group">
-                <label for="rg">Rg</label>
+                <label for="rg">RG</label>
                 <p>{{rg}}</p>
               </div>
               {%endif%}
 
               <div class="input-group">
 
-                <label for="gender">Sexo</label>
+                <label for="gender">Gender</label>
                 <select id="gender" name="gender">
-                  <option value="">Selecione</option>
-                  <option value="male" {% if gender=='male' %}selected{% endif %}>Masculino</option>
-                  <option value="female" {% if gender=='female' %}selected{% endif %}>Feminino</option>
-                  <option value="other" {% if gender=='other' %}selected{% endif %}>Outro</option>
+                  <option value="">Select</option>
+                  <option value="male" {% if gender=='male' %}selected{% endif %}>Male</option>
+                  <option value="female" {% if gender=='female' %}selected{% endif %}>Female</option>
+                  <option value="other" {% if gender=='other' %}selected{% endif %}>Other</option>
                 </select>
               </div>
 
               {%if not cpf or not rg%}
-              <h2>Informações Faltantes</h2>
+              <h2>Missing Information</h2>
               {%endif%}
               {%if not cpf%}
               <div class="input-group">
-                <label for="cpf">Adicionar CPF</label>
+                <label for="cpf">Add CPF</label>
                 <input type="text" id="cpf" value="" name="cpf" placeholder="cpf">
               </div>
               {%endif%}
               {%if not rg%}
               <div class="input-group">
-                <label for="rg">Adicionar Rg</label>
+                <label for="rg">Add RG</label>
                 <input type="text" id="rg" value="" name="rg" placeholder="rg">
               </div>
               {%endif%}
@@ -143,24 +143,24 @@
               {%endif%}
               {%if state_tax_registration%}
               <div class="input-group">
-                <label for="state_tax_registration">Adicionar state_tax_registration</label>
+                <label for="state_tax_registration">State Tax Registration</label>
                 <p>{{state_tax_registration}}</p>
               </div>
               {%endif%}
-              <h2>Informações Faltantes</h2>
+              <h2>Missing Information</h2>
 
               {%if not cnpj%}
               <div class="input-group">
-                <label for="cnpj">Adicionar CNPJ</label>
+                <label for="cnpj">Add CNPJ</label>
                 <input type="text" id="cnpj" value="" name="cnpj" placeholder="cnpj">
               </div>
               {%endif%}
 
               {%if not state_tax_registration%}
               <div class="input-group">
-                <label for="state_tax_registration">Adicionar state_tax_registration</label>
+                <label for="state_tax_registration">Add State Tax Registration</label>
                 <input type="text" id="state_tax_registration" value="" name="state_tax_registration"
-                  placeholder="state_tax_registration">
+                  placeholder="state tax registration">
               </div>
               {%endif%}
               {%endif%}
@@ -171,8 +171,8 @@
               {% endif %}
 
               <div class="form-actions profile-actions">
-                <button type="submit" class="btn-primary">Salvar Alterações do Perfil</button>
-                <button type="button" class="btn-secondary">Cancelar</button>
+                <button type="submit" class="btn-primary">Save Profile Changes</button>
+                <button type="button" class="btn-secondary">Cancel</button>
               </div>
 
             </form>
@@ -180,81 +180,81 @@
         </div>
 
         <div id="contact" class="settings-section hidden-section">
-          <h2>Contato</h2>
-          <p class="section-description">Gerencie seus números de telefone e informações pessoais.</p>
+          <h2>Contact</h2>
+          <p class="section-description">Manage your phone numbers and personal information.</p>
           <div class="settings-form-card">
             <form id="contact-form" action="/changeContact" method="post" class="contact-form">
               <div class="input-group">
-                <label for="cellphone1">Telefone Principal</label>
+                <label for="cellphone1">Primary Phone</label>
                 <input type="text" id="cellphone1" name="cellphone1" placeholder="(00) 90000-0000"
                   value="{{cellphone1}}">
               </div>
 
               <div class="input-group">
-                <label for="cellphone2">Telefone Secundário</label>
+                <label for="cellphone2">Secondary Phone</label>
                 <input type="text" id="cellphone2" name="cellphone2" placeholder="(00) 90000-0000"
                   value="{{cellphone2}}">
               </div>
 
               <div class="input-group">
-                <label for="landline">Telefone Fixo</label>
+                <label for="landline">Landline</label>
                 <input type="text" id="landline" name="landline" placeholder="(00) 0000-0000" value="{{landline}}">
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn-primary">Salvar Contato</button>
-                <button type="button" class="btn-secondary">Cancelar</button>
+                <button type="submit" class="btn-primary">Save Contact</button>
+                <button type="button" class="btn-secondary">Cancel</button>
               </div>
             </form>
           </div>
         </div>
 
         <div id="addresses" class="settings-section hidden-section">
-          <h2>Endereços</h2>
-          <p class="section-description">Gerencie seus endereços de entrega e cobrança.</p>
+          <h2>Addresses</h2>
+          <p class="section-description">Manage your shipping and billing addresses.</p>
 
           <div class="settings-form-card">
-            <h3>Adicionar Novo Endereço</h3>
+            <h3>Add New Address</h3>
             <form id="new-address-form" class="address-form">
 
               <div class="input-row">
                 <div class="input-group">
-                  <label for="street_name">Rua</label>
+                  <label for="street_name">Street</label>
                   <input type="text" name="street_name" id="street_name" required
-                    placeholder="Digite a rua (sem abreviações)">
+                    placeholder="Enter the street (no abbreviations)">
                 </div>
                 <div class="input-group">
-                  <label for="street_number">Número</label>
-                  <input type="text" name="street_number" id="street_number" required placeholder="Digite o número">
-                </div>
-              </div>
-
-              <div class="input-row">
-                <div class="input-group">
-                  <label for="apt">Complemento</label>
-                  <input type="text" name="apt" id="apt" placeholder="Digite o complemento">
-                </div>
-                <div class="input-group">
-                  <label for="zip_code">CEP</label>
-                  <input type="text" name="zip_code" id="zip_code" required placeholder="Digite o CEP">
+                  <label for="street_number">Number</label>
+                  <input type="text" name="street_number" id="street_number" required placeholder="Enter the number">
                 </div>
               </div>
 
               <div class="input-row">
                 <div class="input-group">
-                  <label for="district">Bairro</label>
-                  <input type="text" name="district" id="district" required placeholder="Digite o bairro">
+                  <label for="apt">Complement</label>
+                  <input type="text" name="apt" id="apt" placeholder="Enter the complement">
+                </div>
+                <div class="input-group">
+                  <label for="zip_code">ZIP Code</label>
+                  <input type="text" name="zip_code" id="zip_code" required placeholder="Enter the ZIP code">
+                </div>
+              </div>
+
+              <div class="input-row">
+                <div class="input-group">
+                  <label for="district">District</label>
+                  <input type="text" name="district" id="district" required placeholder="Enter the district">
                 </div>
 
                 <div class="input-group">
-                  <label for="city">Cidade</label>
-                  <input type="text" name="city" id="city" required placeholder="Digite a cidade">
+                  <label for="city">City</label>
+                  <input type="text" name="city" id="city" required placeholder="Enter the city">
                 </div>
 
                 <div class="input-group">
-                  <label for="uf">UF *</label>
+                  <label for="uf">State *</label>
                   <select id="uf" name="uf" required>
-                    <option value="">Selecione</option>
+                    <option value="">Select</option>
                     <option value="AC">Acre</option>
                     <option value="AL">Alagoas</option>
                     <option value="AP">Amapá</option>
@@ -287,11 +287,11 @@
 
                 <div class="checkbox-group">
                   <input type="checkbox" name="principal_address" id="principal_address">
-                  <label for="principal_address">Definir como endereço principal</label>
+                  <label for="principal_address">Set as primary address</label>
                 </div>
 
                 <div class="form-actions">
-                  <button type="submit" class="btn-primary">Adicionar Endereço</button>
+                  <button type="submit" class="btn-primary">Add Address</button>
                 </div>
               </div>
 
@@ -299,45 +299,45 @@
           </div>
 
           <div id="addresses_container" class="settings-form-card">
-            <h3>Meus Endereços</h3>
+            <h3>My Addresses</h3>
             {% if addresses %}
             {% for addr in addresses %}
             <div class="address-item">
               <p><strong>{{ addr.street_name }}, {{ addr.street_number }}</strong> {{ addr.apt or "" }}</p>
               <p>{{ addr.district }} - {{ addr.city }}/{{ addr.state }}</p>
-              <p>CEP: {{ addr.zip_code }}</p>
+              <p>ZIP: {{ addr.zip_code }}</p>
               {% if addr.principal_address %}
-              <p><span class="badge">Principal</span></p>
+              <p><span class="badge">Primary</span></p>
               {% endif %}
 
               <form action="" method="post" style="display:inline;">
-                <button type="submit" class="btn-danger">Remover</button>
+                <button type="submit" class="btn-danger">Remove</button>
               </form>
             </div>
             {% endfor %}
             {% else %}
-            <p>Você ainda não possui endereços cadastrados.</p>
+            <p>You don't have any saved addresses yet.</p>
             {% endif %}
           </div>
 
         </div>
 
         <div id="security" class="settings-section hidden-section">
-          <h2>Segurança</h2>
-          <p class="section-description">Altere seus dados relacionados à segurança.</p>
+          <h2>Security</h2>
+          <p class="section-description">Change your security-related information.</p>
           <div class="settings-form-card">
             <form action="/auth/change" method="POST">
               <div class="input-group">
                 <label for="email">Email</label>
-                <input type="text" name="email" id="email" required placeholder="Digite seu email">
+                <input type="text" name="email" id="email" required placeholder="Enter your email">
               </div>
-              <button type="submit" class="btn-primary">Mudar Senha</button>
+              <button type="submit" class="btn-primary">Change Password</button>
             </form>
           </div>
         </div>
 
         <div id="bidding" class="settings-section hidden-section">
-          <h2>Meus Lances</h2>
+          <h2>My Bids</h2>
           <div id="bids-container"></div>
         </div>
 

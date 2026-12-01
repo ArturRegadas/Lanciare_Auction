@@ -11,10 +11,10 @@
             cidadeInput.value = data.localidade;
             estadoInput.value = data.uf;
           } else {
-            alert("CEP não encontrado!");
+            alert("ZIP code not found!");
           }
         } catch(err){
-          alert("Erro ao buscar CEP");
+          alert("Error fetching ZIP code");
           console.error(err);
         }
       }

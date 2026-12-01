@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanciare - Meus Lances em Andamento</title>
+    <title>Lanciare - My Active Bids</title>
     <link rel="shortcut icon"
         href="https://res.cloudinary.com/dnet6nodm/image/upload/v1761875332/Users_photos/frijvnfjk7rlwtwxktd5.png"
         type="image/x-icon">
@@ -35,7 +35,7 @@
     {% endwith %}
     <main class="flex-fill">
         <div class="container my-bids-page">
-            <h1 class="page-title">Meus Lances Ativos</h1>
+            <h1 class="page-title">My Active Bids</h1>
 
             <div class="bids-layout">
 
@@ -44,28 +44,28 @@
                         <h3><i class="fas fa-filter"></i> Status</h3>
                         <ul class="filter-list">
                             <li class="{% if current_status=='active' %}active{% endif %}">
-                                <a href="?status=active&sort={{ current_sort }}">Em Andamento ({{active_number}})</a>
+                                <a href="?status=active&sort={{ current_sort }}">In Progress ({{active_number}})</a>
                             </li>
 
                             <li class="{% if current_status=='winner' %}active{% endif %}">
-                                <a href="?status=winner&sort={{ current_sort }}">Vencidos ({{winner_number}})</a>
+                                <a href="?status=winner&sort={{ current_sort }}">Won ({{winner_number}})</a>
                             </li>
 
                             <li class="{% if current_status=='all' %}active{% endif %}">
-                                <a href="?status=all&sort={{ current_sort }}">Todos</a>
+                                <a href="?status=all&sort={{ current_sort }}">All</a>
                             </li>
 
                         </ul>
                     </div>
                     <div class="filter-box">
-                        <h3><i class="fas fa-sort-amount-down"></i> Ordenar</h3>
+                        <h3><i class="fas fa-sort-amount-down"></i> Sort</h3>
                         <select id="bid-sort"
                             onchange="location.href='?status={{ current_status }}&sort=' + this.value">
-                            <option value="time" {% if current_sort=='time' %}selected{% endif %}>Tempo Restante
+                            <option value="time" {% if current_sort=='time' %}selected{% endif %}>Time Left
                             </option>
-                            <option value="value" {% if current_sort=='value' %}selected{% endif %}>Valor do Lance
+                            <option value="value" {% if current_sort=='value' %}selected{% endif %}>Bid Value
                             </option>
-                            <option value="date" {% if current_sort=='date' %}selected{% endif %}>Data do Lance</option>
+                            <option value="date" {% if current_sort=='date' %}selected{% endif %}>Bid Date</option>
                         </select>
 
                     </div>
@@ -75,7 +75,7 @@
                     {% if not bids %}
                     <div class="no-bids-message">
                         <i class="fas fa-hourglass-half"></i>
-                        <p>Nenhum lance ativo encontrado no momento. Comece a dar lances em nossos leilões!</p>
+                        <p>No active bids found right now. Start bidding on our auctions!</p>
                     </div>
                     {% else %}
                     {% for bid in bids %}
@@ -88,19 +88,19 @@
 
                         <div class="bid-item-details">
                             <h3>{{ bid['product'].product_name }}</h3>
-                            <a href="/auction/{{ bid['product'].product_room }}">Pagina do Leilão</a>
+                            <a href="/auction/{{ bid['product'].product_room }}">Auction Page</a>
 
                             <p class="category">{{ bid['category'] }}</p>
 
                             <div class="bid-status-row">
                                 <div class="status-info">
-                                    <p>Seu Lance {% if bid['status'] == 'top' %}(Maior do Produto){% endif %}:</p>
+                                    <p>Your Bid {% if bid['status'] == 'top' %}(Highest on Product){% endif %}:</p>
                                     <span class="my-bid-price">R$ {{ bid['bid'].bid_value }}</span>
                                 </div>
 
                                 <div class="status-info">
                                     {% if bid['status'] != 'winner' and bid['status'] != 'top' %}
-                                    <p>Lance Atual:</p>
+                                    <p>Current Bid:</p>
                                     <span class="current-bid-price">R$ {{ bid['high_bid'] }}</span>
                                     {% endif %}
                                 </div>
@@ -110,13 +110,13 @@
                                 <div class="bid-timer">
                                     <i class="far fa-clock"></i>
                                     {% if bid['status'] == 'top' and bid['bid'].winner == False%}
-                                    <span class="time-left-bid leading">Você está ganhando! </span>
+                                    <span class="time-left-bid leading">You're winning! </span>
                                     {% else %}
                                     {% if bid['bid'].winner == True %}
 
-                                    <span class="time-left-bid leading">Você Ganhou!</span>
+                                    <span class="time-left-bid leading">You Won!</span>
                                     {% else %}
-                                    <span class="time-left-bid leading">Você está perdendo! </span>
+                                    <span class="time-left-bid leading">You're losing! </span>
                                     {% endif %}
                                     {% endif %}
 
@@ -137,10 +137,10 @@
 
                             <div class="input-group">
                                 <input type="number" name="bid_value" id="bid-{{ bid['product'].product_id }}" required
-                                    placeholder="DIGITE SEU LANCE" min="{{ bid['product'].min_bid }}">
+                                    placeholder="ENTER YOUR BID" min="{{ bid['product'].min_bid }}">
 
                                 <button type="submit" class="btn-bid fast">
-                                    ATUALIZAR LANCE
+                                    UPDATE BID
                                 </button>
                             </div>
                         </form>
@@ -155,7 +155,7 @@
                             <li class="page-item">
                                 <a class="page-link"
                                     href="?page={{ pagination.prev_page }}&status={{ current_status }}&sort={{ current_sort }}">
-                                    Anterior
+                                    Previous
                                 </a>
                             </li>
                             {% endif %}
@@ -173,7 +173,7 @@
                             <li class="page-item">
                                 <a class="page-link"
                                     href="?page={{ pagination.next_page }}&status={{ current_status }}&sort={{ current_sort }}">
-                                    Próxima
+                                    Next
                                 </a>
                             </li>
                             {% endif %}

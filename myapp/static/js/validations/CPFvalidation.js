@@ -6,23 +6,23 @@ form.addEventListener("submit", (e) => {
   const dataObj = Object.fromEntries(formData.entries());
 
   if (cpfInput.value.replace(/\D/g, "").length !== 11) {
-    alert("CPF inválido!");
+    alert("Invalid CPF!");
     return;
   }
   if (rgInput.value.replace(/\D/g, "").length < 8) {
-    alert("RG inválido!");
+    alert("Invalid RG!");
     return;
   }
   if (telefoneInput.value.replace(/\D/g, "").length < 10) {
-    alert("Telefone inválido!");
+    alert("Invalid phone!");
     return;
   }
   if (cepInput.value.replace(/\D/g, "").length !== 8) {
-    alert("CEP inválido!");
+    alert("Invalid ZIP code!");
     return;
   }
 
-  console.log("Dados cadastrados:", dataObj);
-  alert("Cadastro realizado com sucesso!");
+  console.log("Registered data:", dataObj);
+  alert("Registration completed successfully!");
   form.reset();
 });

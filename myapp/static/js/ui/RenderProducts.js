@@ -15,9 +15,9 @@ export function renderProducts(data) {
       <div>
       <img src="${product.photo_url}">
         <h3>${product.product_name}</h3>
-        <p>${product.description || "Sem descrição"}</p>
+        <p>${product.description || "No description"}</p>
         <p>Min Bid: ${product.min_bid ?? "N/A"}</p>
-        <p>Category: ${product.category || "Sem categoria"}</p>
+        <p>Category: ${product.category || "No category"}</p>
         <button class="join-auction" data-room-token="${product.room}">
           Join Auction
         </button>
@@ -29,7 +29,7 @@ export function renderProducts(data) {
       <div>
         <img src="${product.photo_url}">
         <h3>${product.product_name}</h3>
-        <p>${product.description || "Sem descrição"}</p>
+        <p>${product.description || "No description"}</p>
         <p>Date: ${product.start_datetime ?? "N/A"}</p>
       </div>`;
     });

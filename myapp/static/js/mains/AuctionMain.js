@@ -32,12 +32,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const newBid = parseFloat(bidInput.value.replace(',', '.'));
         const currentPrice = parseFloat(currentPriceDisplay.textContent.replace('R$ ', '').replace(',', '.'));
         if (isNaN(newBid) || newBid < currentPrice) {
-            showNotification('error', `Lance inválido. Deve ser de pelo menos R$ ${(currentPrice).toFixed(2).replace('.', ',')}.`);
+            showNotification('error', `Invalid bid. It must be at least R$ ${(currentPrice).toFixed(2).replace('.', ',')}.`);
             return;
         }
 
         if (window.user.wallet < newBid)
-            showNotification('error', "Lance Inválidado. Saldo Insuficiente")
+            showNotification('error', "Invalid bid. Insufficient balance")
 
         bidInput.value = '';
 
@@ -61,51 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
         parts.push(`${seconds}s`);
         return parts.join(" ");
     }
-    /*
-    if (window.user.logged) {
-        if (document.getElementById("winner-user").innerHTML === window.user.username) {
-            document.getElementById("dlt-btn").style.display = "inline-block";
-        }
-    }
-
-document.getElementById("dlt-btn").addEventListener("click", () => {
-    const modal = document.getElementById("confirm-remove-bid");
-    modal.classList.add("show");
-    
-    const yes = document.getElementById("confirm-yes");
-    const no = document.getElementById("confirm-no");
-    
-    
-    no.onclick = () => modal.classList.remove("show");
-    
-    
-    yes.onclick = async () => {
-        modal.classList.remove("show");
-        
-        if (!window.user.logged) {
-                showNotification('error', `Você nao esta logado`);
-                return;
-            }
-            
-            try {
-                const response = await fetch(`/del/bid/${window.product_id}`, {
-                    method: "DELETE",
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    showNotification('bid', `Lance(s) retirado(s)`);
-                } else {
-                    showNotification('error', `Não foi possivel retirar seu(s) lance(s)`);
-            }
-        } catch (err) {
-            showNotification('error', `Não foi possivel retirar seu(s) lance(s)`);
-        }
-    };
-});
-*/
-
 
     function setupTimer(element, relatedButton) {
         const startTime = new Date(element.dataset.start).getTime();
@@ -128,26 +83,26 @@ document.getElementById("dlt-btn").addEventListener("click", () => {
 
             if (now < startTime) {
                 const diff = startTime - now;
-                timerText.textContent = `Começa em ${formatTime(diff)}`;
+                timerText.textContent = `Starts in ${formatTime(diff)}`;
                 timerText.style.color = "#007bff";
                 if (relatedButton) {
                     relatedButton.disabled = true;
-                    relatedButton.textContent = "AGUARDANDO";
+                    relatedButton.textContent = "WAITING";
                 }
             } else if (now >= startTime && now <= endTime) {
                 const diff = endTime - now;
-                timerText.textContent = `Tempo restante: ${formatTime(diff)}`;
+                timerText.textContent = `Time left: ${formatTime(diff)}`;
                 timerText.style.color = "#28a745";
                 if (relatedButton) {
                     relatedButton.disabled = false;
-                    relatedButton.textContent = "DAR LANCE";
+                    relatedButton.textContent = "PLACE BID";
                 }
             } else {
-                timerText.textContent = "ENCERRADO";
+                timerText.textContent = "ENDED";
                 timerText.style.color = "#dc3545";
                 if (relatedButton) {
                     relatedButton.disabled = true;
-                    relatedButton.textContent = "ENCERRADO";
+                    relatedButton.textContent = "ENDED";
                 }
                 clearInterval(interval);
             }
@@ -191,7 +146,7 @@ document.getElementById("dlt-btn").addEventListener("click", () => {
         const date = new Date(dateString);
         const day = String(date.getDate()).padStart(2, '0');
 
-        const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const month = monthNames[date.getMonth()];
 
         const year = date.getFullYear();
@@ -214,36 +169,33 @@ document.getElementById("dlt-btn").addEventListener("click", () => {
 
             switch (response.type) {
                 case 'entry':
-                    showNotification('join', `${response.username} entrou na sala!`);
+                    showNotification('join', `${response.username} joined the room!`);
                     break;
 
                 case 'error':
                     const errors = {
-                        101: "Informações faltantes",
-                        102: "Produto invalido",
-                        103: "Você não tem dinheiro suficiente",
-                        104: "Lance menor que o valor minimo",
-                        105: "A soma de todos os seus lances ultrapassa seu saldo",
-                        106: "Erro ao processar. Tente novamente",
-                        107: "O lance vencedor já é seu",
-                        108: "Você não pode fazer mais lances nesse produto"
+                        101: "Missing information",
+                        102: "Invalid product",
+                        103: "You don't have enough money",
+                        104: "Bid lower than the minimum value",
+                        105: "The sum of all your bids exceeds your balance",
+                        106: "Processing error. Please try again",
+                        107: "The winning bid is already yours",
+                        108: "You can't place more bids on this product"
                     }
-                    showNotification('error', `Erro: ${errors[response.error]}`);
+                    showNotification('error', `Error: ${errors[response.error]}`);
                     break;
 
                 case 'bid':
-                    showNotification('bid', `${response.username} deu um lance de R$ ${(parseFloat(response.value)).toFixed(2).replace('.', ',')}`);
+                    showNotification('bid', `${response.username} placed a bid of R$ ${(parseFloat(response.value)).toFixed(2).replace('.', ',')}`);
 
-                    document.getElementById("p2").innerHTML = `Seu Lance (Mínimo R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')})`;
+                    document.getElementById("p2").innerHTML = `Your Bid (Minimum R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')})`;
                     bidInput.placeholder = `R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')}`;
                     currentPriceDisplay.textContent = `R$ ${parseFloat(response.value).toFixed(2).replace('.', ',')}`;
 
-                    document.getElementById("p3").innerHTML = `Lance Atual: (
+                    document.getElementById("p3").innerHTML = `Current Bid: (
                         <a id="winner-user" style="margin-left:1px;margin-right:1px;" target="_blank" href="/profile/${response.username}">${response.username}</a>
-                        )
-                        <button class="delete-btn" id="dlt-btn" style="display: none; marin-left:4px">
-                            retirar lance(s)
-                        </button>`
+                        )`
 
                     document.getElementById("p4").innerHTML = `
                     <li class="bid-entry">
@@ -258,7 +210,7 @@ document.getElementById("dlt-btn").addEventListener("click", () => {
 
 
 
-                    document.getElementById("p2").innerHTML = `Seu Lance (Mínimo R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')})`;
+                    document.getElementById("p2").innerHTML = `Your Bid (Minimum R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')})`;
                     bidInput.placeholder = `R$ ${(parseFloat(response.value) + 1).toFixed(2).replace('.', ',')}`;
                     currentPriceDisplay.textContent = `R$ ${parseFloat(response.value).toFixed(2).replace('.', ',')}`;
 

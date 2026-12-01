@@ -4,22 +4,22 @@ from typing import Tuple, Union
 
 HTML = """
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upload de Imagem</title>
+  <title>Image Upload</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head> <body class="d-flex flex-column min-vh-100">
-  <h1>Enviar uma Imagem</h1>
+  <h1>Upload an Image</h1>
   <form action="/upImage" method="POST" enctype="multipart/form-data">
     <input type="file" name="image" accept="image/*" required>
     <br>
-    <input type="submit" value="Enviar Imagem">
+    <input type="submit" value="Upload Image">
   </form>
 
-  <img id="preview" src="" alt="Pré-visualização da imagem" style="display:none;">
+  <img id="preview" src="" alt="Image preview" style="display:none;">
 
   <script>
     const fileInput = document.querySelector('input[name="image"]');
@@ -53,6 +53,6 @@ def receive() -> Union[str, Tuple[Response, int]]:
             return HTML
         urls = upload_image([image], "Users_photos")
         if not urls:
-            return "Erro ao enviar a imagem", 500
+            return "Error uploading the image", 500
         return jsonify(urls), 200
     return HTML

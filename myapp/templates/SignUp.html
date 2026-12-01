@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanciare - Login e Cadastro</title>
+    <title>Lanciare - Login and Sign Up</title>
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon"
         href="https://res.cloudinary.com/dnet6nodm/image/upload/v1761875332/Users_photos/frijvnfjk7rlwtwxktd5.png"
@@ -26,18 +26,18 @@
             </div>
 
             <div id="content-register" class="auth-content">
-                <h2>Criar Nova Conta</h2>
+                <h2>Create New Account</h2>
 
                 <div class="stepper-container">
                     <div class="stepper-progress">
                         <div id="progress-bar" class="progress-bar"></div>
                     </div>
                     <div class="stepper-steps">
-                        <div id="step-1-label" class="step-label active-step">Tipo</div>
-                        <div id="step-2-label" class="step-label">Dados</div>
-                        <div id="step-3-label" class="step-label">Documentos</div>
-                        <div id="step-4-label" class="step-label">Contato</div>
-                        <div id="step-5-label" class="step-label">Finalizar</div>
+                        <div id="step-1-label" class="step-label active-step">Type</div>
+                        <div id="step-2-label" class="step-label">Details</div>
+                        <div id="step-3-label" class="step-label">Documents</div>
+                        <div id="step-4-label" class="step-label">Contact</div>
+                        <div id="step-5-label" class="step-label">Finish</div>
                     </div>
                 </div>
 
@@ -45,49 +45,49 @@
 
 
                     <div class="registration-step active-step-content" id="step-1">
-                        <h3>1. Escolha seu Tipo de Conta</h3>
+                        <h3>1. Choose your Account Type</h3>
                         <div class="type-selection">
                             <label class="type-option" for="type-pp">
                                 <input type="radio" id="type-pp" name="account_type" value="physical_person" checked>
                                 <i class="fas fa-user"></i>
-                                <h4>Pessoa Física</h4>
-                                <p>Ideal para compradores e vendedores individuais.</p>
+                                <h4>Individual</h4>
+                                <p>Ideal for individual buyers and sellers.</p>
                             </label>
                             <label class="type-option" for="type-pl">
                                 <input type="radio" id="type-pl" name="account_type" value="legal_person">
                                 <i class="fas fa-building"></i>
-                                <h4>Pessoa Jurídica</h4>
-                                <p>Para empresas e revendedores cadastrados.</p>
+                                <h4>Business</h4>
+                                <p>For registered companies and resellers.</p>
                             </label>
                         </div>
                         <input type="hidden" id="userType" value="physical_person">
                         <div class="step-navigation">
-                            <button type="button" class="btn-primary next-step">Avançar <i
+                            <button type="button" class="btn-primary next-step">Next <i
                                     class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
 
 
                     <div class="registration-step hidden-step" id="step-2">
-                        <h3 id="step-2-title">2. Dados Pessoais / Empresariais</h3>
+                        <h3 id="step-2-title">2. Personal / Business Details</h3>
 
                         <div class="input-group">
-                            <label for="username">Nome de Usuário *</label>
+                            <label for="username">Username *</label>
                             <input type="text" id="username" required>
                         </div>
 
                         <div class="input-group pp_field" id="complete_name">
-                            <label for="name">Nome Completo *</label>
+                            <label for="name">Full Name *</label>
                             <input type="text" id="name" required>
                         </div>
 
                         <div class="input-group lp_field">
-                            <label for="legal_business_name">Razão Social *</label>
+                            <label for="legal_business_name">Legal Business Name *</label>
                             <input type="text" id="legal_business_name" required>
                         </div>
 
                         <div class="input-group lp_field">
-                            <label for="trade_name">Nome Fantasia *</label>
+                            <label for="trade_name">Trade Name *</label>
                             <input type="text" id="trade_name" required>
                         </div>
 
@@ -97,21 +97,21 @@
                         </div>
 
                         <div class="input-group">
-                            <label for="password">Senha *</label>
+                            <label for="password">Password *</label>
                             <input type="password" id="password" required>
                         </div>
 
                         <div class="step-navigation">
                             <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i>
-                                Voltar</button>
-                            <button type="button" class="btn-primary next-step">Próximo <i
+                                Back</button>
+                            <button type="button" class="btn-primary next-step">Next <i
                                     class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
 
 
                     <div class="registration-step hidden-step" id="step-3">
-                        <h3>3. Dados Pessoais</h3>
+                        <h3>3. Personal Documents</h3>
 
                         <div class="input-group pp_field">
                             <label for="cpf">CPF</label>
@@ -123,18 +123,18 @@
                             <input type="text" id="rg" placeholder="00.000.000-0">
                         </div>
                         <div class="input-group pp_field">
-                            <label for="birth_date">Ano de Nascimento *</label>
+                            <label for="birth_date">Date of Birth *</label>
                             <input type="date" id="birth_date" placeholder="1980" min="1900" max="2025" required
                                 min="0000-01-01T00:00" max="9999-12-31T23:59">
                         </div>
 
                         <div class="input-group pp_field">
-                            <label for="gender">Sexo</label>
+                            <label for="gender">Gender</label>
                             <select id="gender" required>
-                                <option value="">Selecione</option>
-                                <option value="male" data-gender="M">Masculino</option>
-                                <option value="female" data-gender="F">Feminino</option>
-                                <option value="other" data-gender="O">Outro</option>
+                                <option value="">Select</option>
+                                <option value="male" data-gender="M">Male</option>
+                                <option value="female" data-gender="F">Female</option>
+                                <option value="other" data-gender="O">Other</option>
                             </select>
                         </div>
 
@@ -144,67 +144,67 @@
                         </div>
 
                         <div class="input-group lp_field">
-                            <label for="state_tax_registration">Inscrição Estadual *</label>
+                            <label for="state_tax_registration">State Tax Registration *</label>
                             <input type="text" id="state_tax_registration" placeholder="000.000.000.000" required>
                         </div>
 
                         <div class="input-group lp_field">
-                            <label for="state">UF *</label>
+                            <label for="state">State *</label>
                             <select id="state" required>
-                                <option value="">Selecione</option>
+                                <option value="">Select</option>
                                 <option value="SP">São Paulo</option>
                             </select>
                         </div>
 
                         <div class="step-navigation">
                             <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i>
-                                Voltar</button>
-                            <button type="button" class="btn-primary next-step">Próximo <i
+                                Back</button>
+                            <button type="button" class="btn-primary next-step">Next <i
                                     class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
 
                     <div class="registration-step hidden-step" id="step-4">
-                        <h3>4. Contatos</h3>
+                        <h3>4. Contact</h3>
 
                         <div class="input-group">
-                            <label for="cellphone1">Telefone Principal</label>
+                            <label for="cellphone1">Primary Phone</label>
                             <input type="text" id="cellphone1" placeholder="(00) 90000-0000">
                         </div>
 
                         <div class="input-group">
-                            <label for="cellphone2">Telefone Secundário</label>
+                            <label for="cellphone2">Secondary Phone</label>
                             <input type="text" id="cellphone2" placeholder="(00) 90000-0000">
                         </div>
 
                         <div class="input-group">
-                            <label for="landline">Telefone Fixo</label>
+                            <label for="landline">Landline</label>
                             <input type="text" id="landline" placeholder="(00) 0000-0000">
                         </div>
 
                         <div class="step-navigation">
                             <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i>
-                                Voltar</button>
-                            <button type="button" class="btn-primary next-step">Próximo <i
+                                Back</button>
+                            <button type="button" class="btn-primary next-step">Next <i
                                     class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
 
                     <div class="registration-step hidden-step" id="step-5">
-                        <h3>5. Finalização</h3>
-                        <p>Revise seus dados antes de criar a conta.</p>
+                        <h3>5. Finish</h3>
+                        <p>Review your details before creating the account.</p>
                         <p id="msg" style="color: red; margin-top: 20px; margin-bottom: 20px;"></p>
 
                         <div class="input-group checkbox-group">
                             <input type="checkbox" id="terms-accept" required>
-                            <label for="terms-accept">Aceito os Termos de Uso e Política de Privacidade.</label>
+                            <label for="terms-accept">I accept the Terms of Use and Privacy Policy.</label>
                         </div>
 
                         <div class="step-navigation">
                             <button type="button" class="btn-secondary prev-step"><i class="fas fa-arrow-left"></i>
-                                Voltar</button>
-                            <button id="signUpBtn" class="btn-primary final-submit"><i class="fas fa-check"></i> Criar
-                                Conta</button>
+                                Back</button>
+                            <button id="signUpBtn" class="btn-primary final-submit"><i class="fas fa-check"></i> Create
+                                Account</button>
                         </div>
                     </div>
 

@@ -14,19 +14,19 @@ def make_bid_route():
         bid_value = request.form.get("bid_value", type=float)
 
         if not product_id or not bid_value:
-            flash("Dados inválidos.", "error")
-            return redirect(url_for("userBids.user_bids_page")) #the flash messages are in portuguese because in order to use the same language of the front end
+            flash("Invalid data.", "error")
+            return redirect(url_for("userBids.user_bids_page"))
 
         product = products.query.get(product_id)
 
         if not product:
-            flash("Produto não encontrado.", "error")
+            flash("Product not found.", "error")
             return redirect(url_for("userBids.user_bids_page"))
 
         success, response = make_bid(user_id, product, bid_value)
 
         if success:
-            flash("Lance realizado com sucesso!", "success")
+            flash("Bid placed successfully!", "success")
             return redirect(request.referrer)
 
         
@@ -35,5 +35,5 @@ def make_bid_route():
 
     except Exception as e:
         print("Error:", e)
-        flash("Erro inesperado ao fazer lance.", "error")
+        flash("Unexpected error placing bid.", "error")
         return redirect(request.referrer)

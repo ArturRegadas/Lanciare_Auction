@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanciare - Todos os Leilões</title>
+    <title>Lanciare - All Auctions</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -22,14 +22,14 @@
 
     <main class="flex-fill">
         <div class="container product-listing-page">
-            <h1 class="page-title">Todos os Leilões Abertos</h1>
+            <h1 class="page-title">All Open Auctions</h1>
 
             <div class="listing-layout">
 
                 <aside class="sidebar-filters">
 
                     <div class="filter-box">
-                        <h3><i class="fas fa-boxes"></i> Categoria</h3>
+                        <h3><i class="fas fa-boxes"></i> Category</h3>
                         <ul class="filter-list">
                             {% for category, amount in categories_amt %}
                             <li>
@@ -44,7 +44,7 @@
                     </div>
 
                     <div class="filter-box">
-                        <h3><i class="fas fa-history"></i> Status do Leilão</h3>
+                        <h3><i class="fas fa-history"></i> Auction Status</h3>
                         <ul class="filter-list">
                             {% for status, amount in status_amt %}
                             <li>
@@ -59,30 +59,30 @@
                     </div>
 
                     <div class="filter-box price-range-filter">
-                        <h3><i class="fas fa-tag"></i> Faixa de Preço</h3>
+                        <h3><i class="fas fa-tag"></i> Price Range</h3>
                         <div class="price-inputs">
-                            <input type="number" placeholder="Mínimo (R$)" value="5">
-                            <input type="number" placeholder="Máximo (R$)" value="5000">
+                            <input type="number" placeholder="Minimum (R$)" value="5">
+                            <input type="number" placeholder="Maximum (R$)" value="5000">
                         </div>
-                        <button class="btn-filter-apply">Filtrar</button>
+                        <button class="btn-filter-apply">Filter</button>
                     </div>
 
                     <a href="/products">
-                        <button class="btn-clear-filters">Limpar Todos os Filtros</button>
+                        <button class="btn-clear-filters">Clear All Filters</button>
                     </a>
                 </aside>
 
                 <section class="products-results">
 
                     <div class="sort-and-count">
-                        <p>Carregando ...</p>
+                        <p>Loading ...</p>
                         <div class="sort-by">
-                            <label for="sort">Ordenar por:</label>
+                            <label for="sort">Sort by:</label>
                             <select id="sort">
-                                <option>Mais Recentes</option>
-                                <option>Menos Recentes</option>
-                                <option>Menor Preço</option>
-                                <option>Maior Preço</option>
+                                <option>Newest</option>
+                                <option>Oldest</option>
+                                <option>Lowest Price</option>
+                                <option>Highest Price</option>
                             </select>
                         </div>
                     </div>

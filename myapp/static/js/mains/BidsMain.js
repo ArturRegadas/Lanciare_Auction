@@ -23,15 +23,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const now = Date.now();
 
             if (now < start) {
-                timer.textContent = `Começa em ${formatTime(start - now)}`;
+                timer.textContent = `Starts in ${formatTime(start - now)}`;
                 timer.style.color = "#007bff";
             }
             else if (now <= end) {
-                timer.textContent = `Restam ${formatTime(end - now)}`;
+                timer.textContent = `Time left: ${formatTime(end - now)}`;
                 timer.style.color = "#28a745";
             }
             else {
-                timer.textContent = "Encerrado";
+                timer.textContent = "Ended";
                 timer.style.color = "#dc3545";
             }
         });
