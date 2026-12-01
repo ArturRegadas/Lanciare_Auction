@@ -43,7 +43,7 @@ ul {
 
 
 .profile-cover {
-    background-image: url('https://via.placeholder.com/1600x250/0C2340/FFFFFF?text=Fundo+do+Perfil');
+    background-image: linear-gradient(135deg, #0C2340 0%, #16406e 100%);
     background-size: cover;
     background-position: center;
     min-height: 250px;
@@ -303,7 +303,7 @@ body {
 }
 
 .profile-cover {
-    background-image: url('https://via.placeholder.com/1600x250/0C2340/FFFFFF?text=Fundo+do+Perfil');
+    background-image: linear-gradient(135deg, #0C2340 0%, #16406e 100%);
     background-size: cover;
     background-position: center;
     min-height: 250px;

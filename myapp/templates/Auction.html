@@ -44,12 +44,13 @@
                     <div class="main-image-display">
                         <div class="soft-background">
                             <img style="max-height: 550px; max-width: 700px; height: auto; display: block; object-fit: contain; margin: 0 auto;"
-                                id="main-photo" src="{{ product_images[0].image if product_images[0] else '#'}}"
-                                alt="Foto Principal">
+                                id="main-photo"
+                                src="{{ product_images[0].image if product_images[0] else url_for('static', filename='images/no-image.svg') }}"
+                                alt="Main photo">
                         </div>
                     </div>
                     <div class="thumbnails">
-                        <img id="" src="{{ product_images[0].image if product_images[0] else '#' }}"
+                        <img src="{{ product_images[0].image if product_images[0] else url_for('static', filename='images/no-image.svg') }}"
                             class="thumb active">
                         {% for image in product_images[1:] %}
                         <img src="{{ image.image }}" class="thumb">
@@ -73,9 +74,6 @@
                                 last_bid.username }}</a>
                             {% endif %}
                             )
-                            <!--
-                                <button class="delete-btn" id="dlt-btn" style="display: none;"> retirar lance(s)</button>
-                            -->
                         </p>
                         <span id="current-price" class="price-display">R$ {{ product.min_bid }}</span>
                     </div>
@@ -227,8 +225,7 @@
                     {% for current_product in products %}
                     <div class="product-card">
                         <div class="product-image"
-                            style="background-image: url('{{ current_product.image if current_product.image else " #"
-                            }}');">
+                            style="background-image: url('{{ current_product.image if current_product.image else url_for('static', filename='images/no-image.svg') }}');">
                         </div>
 
                         <h3>{{ current_product.product_name }}</h3>

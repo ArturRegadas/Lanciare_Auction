@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         productsGrid.innerHTML = '';
 
         products.forEach(product => {
-            const photoUrl = product.photo_url?.photo_url || 'https://via.placeholder.com/250x180/E0E0E0/333333?text=Sem+Imagem';
+            const photoUrl = product.photo_url?.photo_url || '/static/images/no-image.svg';
 
             const card = document.createElement('div');
             card.classList.add('product-card');
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3>${product.product_name}</h3>
                 <p class="price">R$ ${parseFloat(product.min_bid || 0).toFixed(2)}</p>
                 <p class="time-left"><i class="far fa-clock"></i> <span class="timer-text">--:--:--</span></p>
-                <a href="/auction/${product.room}"><button class="btn-bid">DAR LANCE</button></a>
+                <a href="/auction/${product.room}"><button class="btn-bid">PLACE BID</button></a>
             `;
 
             productsGrid.appendChild(card);

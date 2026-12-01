@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -10,31 +10,28 @@
     type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="{{  url_for('static', filename='styles/StyleIndex.css')  }}">
-  <link rel="stylesheet" href="{{  url_for('static', filename='styles/components/header.css')  }}">
-
-
-
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/StyleIndex.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/header.css') }}">
 </head>
 
-<body> {% include 'components/Header.html' %}
+<body>
+  {% include 'components/Header.html' %}
 
   <main>
     <section class="hero-carousel">
       <div class="carousel-inner">
         <div class="carousel-item active"
-          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.9), rgba(12, 35, 64, 0.6)), url('https://via.placeholder.com/1600x450/0C2340/FFFFFF?text=FUNDO+AZUL');">
+          style="background-image: linear-gradient(to right, rgba(12, 35, 64, 0.85), rgba(12, 35, 64, 0.55)), url('{{ url_for('static', filename='images/banner-blue.svg') }}');">
           <div class="carousel-caption">
-            <h1>PRODUTOS IMPERDÍVEIS</h1>
-            <p>Participe, encontre itens únicos. Plataforma simples, rápida e segura.</p>
-
+            <h1>UNMISSABLE PRODUCTS</h1>
+            <p>Join in and find unique items. A simple, fast and secure platform.</p>
           </div>
         </div>
         <div class="carousel-item"
-          style="background-image: linear-gradient(to right, rgba(255, 140, 0, 0.9), rgba(255, 140, 0, 0.6)), url('https://via.placeholder.com/1600x450/FF8C00/FFFFFF?text=FUNDO+LARANJA');">
+          style="background-image: linear-gradient(to right, rgba(255, 140, 0, 0.85), rgba(255, 140, 0, 0.55)), url('{{ url_for('static', filename='images/banner-orange.svg') }}');">
           <div class="carousel-caption">
-            <h1>MEGA LEILÃO RELÂMPAGO</h1>
-            <p>Aproveite e faça seus melhores lances</p>
+            <h1>MEGA FLASH AUCTION</h1>
+            <p>Take advantage and place your best bids.</p>
           </div>
         </div>
       </div>
@@ -42,123 +39,112 @@
       <button class="carousel-control next" id="next" aria-label="Next">&#10095;</button>
       <div class="carousel-dots"></div>
     </section>
+
     <section class="categories-section container">
       <div class="categories-grid">
-
         <div class="category-item">
           <a href="/products?category=Eletronicos">
             <div class="icon-circle"><i class="fas fa-laptop"></i></div>
+            <p>ELECTRONICS</p>
           </a>
-          <p>ELETRÔNICOS</p>
         </div>
-
         <div class="category-item">
           <a href="/products?category=Artes">
             <div class="icon-circle"><i class="fas fa-palette"></i></div>
-            <p>ARTES</p>
+            <p>ARTS</p>
           </a>
         </div>
         <div class="category-item">
           <a href="/products?category=Antiguidades">
             <div class="icon-circle"><i class="fas fa-ring"></i></div>
+            <p>ANTIQUES</p>
           </a>
-          <p>ANTIGUIDADES</p>
         </div>
         <div class="category-item">
           <a href="/products?category=Joias">
             <div class="icon-circle"><i class="fas fa-chess-king"></i></div>
+            <p>JEWELRY</p>
           </a>
-          <p>JOIAS</p>
         </div>
         <div class="category-item">
           <a href="/products?category=Veiculos">
             <div class="icon-circle"><i class="fas fa-car"></i></div>
+            <p>VEHICLES</p>
           </a>
-          <p>VEÍCULOS</p>
         </div>
         <div class="category-item">
           <a href="/products">
-            <div class="icon-circle"><i class="fas fa-palette"></i></div>
+            <div class="icon-circle"><i class="fas fa-ellipsis-h"></i></div>
+            <p>OTHERS</p>
           </a>
-          <p>OUTRAS</p>
         </div>
       </div>
     </section>
-    <br>
+
     <section class="product-section container">
-      <h2>Leilões em Destaque</h2>
+      <h2>Featured Auctions</h2>
       <div class="product-grid">
         {% for product in top_products %}
         <div class="product-card">
           <div class="product-image" style="background-image: url('{{ product.image }}');"></div>
-
           <h3>{{ product.product_name }}</h3>
           <p class="price">R$ {{ product.min_bid }}</p>
-
-
           <p class="recommended-timer" data-start="{{ product.start_datetime }}" data-duration="{{ product.duration }}"
             data-dynamic-end-time="">
-            <span class="timer-text">Carregando...</span>
+            <span class="timer-text">Loading...</span>
           </p>
-          <a href="/auction/{{product.product_room}}">
-            <button class="btn-bid">DAR
-              LANCE</button>
-        </div></a>
-
+          <a href="/auction/{{ product.product_room }}">
+            <button class="btn-bid">PLACE BID</button>
+          </a>
+        </div>
         {% endfor %}
         <div class="view-all">
-          <a href="/products" class="btn-text">VER TODOS OS LEILÕES <i class="fas fa-arrow-right"></i></a>
-        </div>
-    </section>
-    <section class="how-it-works container">
-      <h2>Como Funciona</h2>
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="icon-circle"><i class="fas fa-hand-pointer"></i></div>
-          <h3>Encontre</h3>
-          <p>Explore nossa vasta seleção de itens únicos.</p>
-        </div>
-        <div class="step-item">
-          <div class="icon-circle"><i class="fas fa-gavel"></i></div>
-          <h3>Dê o Lance</h3>
-          <p>Participe dos leilões em tempo real.</p>
-        </div>
-        <div class="step-item">
-          <div class="icon-circle"><i class="fas fa-shipping-fast"></i></div>
-          <h3>Receba</h3>
-          <p>Entregamos com segurança e rapidez.</p>
+          <a href="/products" class="btn-text">VIEW ALL AUCTIONS <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </section>
-    <br>
+
+    <section class="how-it-works container">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="icon-circle"><i class="fas fa-hand-pointer"></i></div>
+          <h3>Find</h3>
+          <p>Explore our wide selection of unique items.</p>
+        </div>
+        <div class="step-item">
+          <div class="icon-circle"><i class="fas fa-gavel"></i></div>
+          <h3>Place a Bid</h3>
+          <p>Join real-time auctions.</p>
+        </div>
+        <div class="step-item">
+          <div class="icon-circle"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Receive</h3>
+          <p>We deliver safely and quickly.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="about-us-banner">
       <div class="container about-content-wrapper">
         <img src="https://res.cloudinary.com/dnet6nodm/image/upload/v1763516218/Users_photos/rei2hp8dmkzjrso2le3u.png"
           alt="Lanciare Icon" class="about-icon">
         <div class="about-content">
-          <h2>"ONDE CADA LANCE CONTA UMA HISTÓRIA."</h2>
-          <p>A Lanciare foi criada com o propósito de reinventar o conceito de leilões: união de sofisticação,
-            transparência e acessibilidade em um ambiente digital seguro.</p>
-          <a href="/products" class="btn-secondary">CONFIRA OS PRODUTOS</a>
+          <h2>"WHERE EVERY BID TELLS A STORY."</h2>
+          <p>Lanciare was created to reinvent the concept of auctions: bringing together sophistication, transparency
+            and accessibility in a secure digital environment.</p>
+          <a href="/products" class="btn-secondary">BROWSE PRODUCTS</a>
         </div>
       </div>
     </section>
   </main>
 
-
   {% include 'components/Footer.html' %}
 
+  <script src="{{ url_for('static', filename='js/mains/IndexMain.js') }}" type="module"></script>
+  <script src="{{ url_for('static', filename='js/interactivity/Paginate.js') }}" type="module"></script>
+  <script src="{{ url_for('static', filename='js/mains/LoginMain.js') }}" type="module"></script>
+  <script src="{{ url_for('static', filename='js/components/carousel.js') }}"></script>
 </body>
 
 </html>
-</body>
-
-<script src="{{  url_for('static', filename='js/mains/IndexMain.js')  }}" type="module"></script>
-<script type="module" src="../static/js/interactivity/Paginate.js"></script>
-<script type="module" src="{{  url_for('static', filename='js/mains/LoginMain.js')  }}"></script>
-<script src="{{  url_for('static', filename='js/components/carousel.js')  }}"></script>
-
-
-</html>
-<!DOCTYPE html>
