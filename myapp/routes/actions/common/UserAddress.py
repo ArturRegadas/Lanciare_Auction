@@ -32,7 +32,7 @@ def user_address() -> Tuple[Response, int]:
         "principal_address": principal_address
     }
 
-    missingInfo = [k for k in data if data[k] and k != "principal_address" is None]
+    missingInfo = [k for k in data if k != "principal_address" and not data[k]]
     if missingInfo:
         return jsonify({
             "Error": "Missing info",
