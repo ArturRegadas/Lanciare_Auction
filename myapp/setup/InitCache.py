@@ -59,14 +59,22 @@ def cached(timeout: int = 300) -> Callable[[Callable[..., Any]], Callable[..., A
         @wraps(func)
         def wrapper(*args, **kwargs) -> Any:
             key: str = build_cache_key(func, args, kwargs)
-            cached_value: Optional[Any] = cache.get(key)
+
+            try:
+                cached_value: Optional[Any] = cache.get(key)
+            except Exception:
+                cached_value = None
 
             if cached_value is not None:
                 return cached_value
 
             result: Any = func(*args, **kwargs)
-            cache.set(key, result, timeout=timeout)
-            print(key, flush=True)
+
+            try:
+                cache.set(key, result, timeout=timeout)
+            except Exception:
+                pass
+
             return result
 
         return wrapper
@@ -75,5 +83,8 @@ def cached(timeout: int = 300) -> Callable[[Callable[..., Any]], Callable[..., A
 
 def init_cache(app: Flask) -> Cache:
     cache.init_app(app)
-    cache.clear()
+    try:
+        cache.clear()
+    except Exception as error:
+        app.logger.warning("Cache clear skipped: %s", error)
     return cache
