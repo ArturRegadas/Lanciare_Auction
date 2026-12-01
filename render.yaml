@@ -5,7 +5,7 @@ services:
     pythonVersion: "3.12.8"
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT app:app
+    startCommand: gunicorn app:app
     healthCheckPath: /
     envVars:
       - key: SECRET_KEY
@@ -25,9 +25,7 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: CACHE_TYPE
-        value: RedisCache
-      - key: CACHE_REDIS_URL
-        sync: false
+        value: SimpleCache
       - key: CACHE_DEFAULT_TIMEOUT
         value: "300"
       - key: URL_API

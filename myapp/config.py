@@ -40,8 +40,8 @@ class Config:
     PORT = int(getenv("PORT", "5000"))
     DEBUG = getenv("DEBUG", "False").lower() == "true"
 
-    CACHE_TYPE = getenv("CACHE_TYPE")
     CACHE_REDIS_URL = getenv("CACHE_REDIS_URL")
-    CACHE_DEFAULT_TIMEOUT = getenv("CACHE_DEFAULT_TIMEOUT")
+    CACHE_TYPE = getenv("CACHE_TYPE") or ("RedisCache" if CACHE_REDIS_URL else "SimpleCache")
+    CACHE_DEFAULT_TIMEOUT = int(getenv("CACHE_DEFAULT_TIMEOUT", "300"))
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
